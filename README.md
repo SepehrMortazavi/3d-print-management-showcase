@@ -1,85 +1,49 @@
-# 3D Print Management — Portfolio Case Study
+# 3D Print Management: Case Study
 
-A public, code-free overview of a university team project for coordinating 3D-printing workflows.
+Case study of a university team project: one web application that takes a 3D model from upload to the finished print.
 
-> [!IMPORTANT]
-> This repository does **not** contain the application source code, screenshots, project assets, university documents, internal links, credentials, production data, or collaborator personal data. The source repository remains private while publication rights and attribution are confirmed.
+> This repository describes the project. It does not contain the source code, screenshots or documents, because they belong to the whole team and the university. See [Legal and attribution notes](LEGAL_AND_ATTRIBUTION.md).
 
-## Project summary
+## The problem
 
-The academic prototype explored how a single web application could coordinate the path from a submitted 3D model to a managed print job. Its product scope included role-based workflows, slicing, scheduling, printer communication, and background processing.
+Several people share a few 3D printers. Someone has to check every model, prepare it for the right printer, find a free slot, start the print and watch it. The project moves these steps into one application with roles for users and administrators.
 
-This case study describes the result at a high level. It does not claim sole authorship of the group project.
-
-## High-level architecture
-
-This diagram was independently redrawn for this portfolio repository. It contains no original project asset or source code.
+## Architecture
 
 ```mermaid
 flowchart LR
-    User["Users and administrators"] --> Web["Django web application"]
-    Web --> DB[("Relational database")]
-    Web --> Queue[("Redis task queue")]
-    Queue --> Worker["Celery workers"]
-    Worker --> API["Slicer API"]
-    API --> Slicer["PrusaSlicer"]
-    Web --> Print["OctoPrint"]
-    Print --> Printer["3D printers"]
+    User[Users and administrators] --> Web[Django web application]
+    Web --> DB[(Relational database)]
+    Web --> Queue[(Redis task queue)]
+    Queue --> Worker[Celery workers]
+    Worker --> API[Slicer API<br>FastAPI]
+    API --> Slicer[PrusaSlicer]
+    Web --> Print[OctoPrint]
+    Print --> Printer[3D printers]
 ```
 
-## Technical themes
+* **Slicing runs in the background.** It can take minutes, so the web application hands the work to Celery and stays responsive.
+* **The slicer is a service of its own.** PrusaSlicer and its system packages stay in one container, and the web application only knows the API.
+* **OctoPrint controls the printers.** The application does not talk to the hardware directly.
 
-| Area | Technologies and concepts |
-| --- | --- |
-| Web application | Python, Django, role-based workflows |
-| API | FastAPI, service integration |
+## Technology
+
+| Area | Technology |
+| :-- | :-- |
+| Web application | Python, Django, roles and permissions |
+| Slicer API | FastAPI, PrusaSlicer |
 | Background work | Celery, Redis |
-| Data | Relational database |
-| Printing | PrusaSlicer, OctoPrint |
+| Printing | OctoPrint |
 | Delivery | Docker Compose, GitHub Actions |
 
-## Result
+## Quality
 
-The private source snapshot was prepared and validated for archival:
+The private repository has 127 Django tests and 5 tests for the slicer API. All of them pass, and the Docker Compose configuration is checked automatically.
 
-- 127 Django tests and 17 data-driven subtests passed.
-- 5 slicer API tests passed.
-- The Docker Compose configuration was validated.
-- Automated checks passed on the private GitHub repository.
-- Environment files, databases, print files, reports, credentials, and internal infrastructure details were excluded from the private mirror.
+## Attribution
 
-## Team-project attribution
+This was a team project. This page describes the product and does not claim sole authorship.
 
-This was a university group project. This page intentionally describes the product rather than assigning individual authorship. Contributor names, personal contribution claims, original visuals, and code excerpts should be added only after they are verified and the relevant permission is documented.
+## Reuse
 
-See [Permission checklist](PERMISSION_CHECKLIST.md) before expanding this public case study.
-
-## Safe résumé wording
-
-> **3D Print Management — University Team Project**
->
-> Contributed as a student team member to an academic prototype for coordinating 3D-model submission, slicing, print scheduling, and printer integration. Project stack: Python, Django, FastAPI, Celery, Redis, Docker Compose, PrusaSlicer, and OctoPrint. Public repository contains a code-free case study; source remains private.
-
-Replace “Contributed” with a more specific statement only when your own contribution can be supported by commit history, project records, or agreement from the team.
-
-## Publication boundary
-
-Included here:
-
-- Newly written portfolio text
-- A newly drawn, high-level architecture diagram
-- Non-confidential technology and validation summaries
-- A permission checklist for future additions
-
-Not included here:
-
-- University or team source code
-- Screenshots, logos, models, reports, or copied documentation
-- Collaborator names or personal information
-- Deployment details, secrets, or operational data
-
-The reasoning and official references behind this boundary are recorded in [Legal and attribution notes](LEGAL_AND_ATTRIBUTION.md).
-
-## Copyright and reuse
-
-No open-source license is granted for this showcase repository. Its public visibility is for portfolio review only. This notice applies to the newly written showcase material and does not assert ownership of the underlying university team project.
+No open source license is granted for this case study. It is published for reading only.

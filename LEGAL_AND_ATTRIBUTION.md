@@ -38,6 +38,6 @@ GitHub's [licensing guidance](https://docs.github.com/en/repositories/managing-y
 
 ## Before publishing more
 
-Use the [permission checklist](PERMISSION_CHECKLIST.md) and retain the replies. Permission should identify exactly what may be made public: description, contributor names, screenshots, code excerpts, documents, or the complete source.
+Every contributor and the responsible person at the university are asked first, and the replies are kept. Permission should identify exactly what may be made public: description, contributor names, screenshots, code excerpts, documents, or the complete source.
 
 If a university agreement, employment relationship, sponsored project, NDA, or third-party asset is involved, have the relevant document reviewed before publishing. When uncertainty remains, consult the university project supervisor or a qualified German lawyer.
